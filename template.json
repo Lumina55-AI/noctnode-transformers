@@ -1,0 +1,22 @@
+{
+  "name": "Hugging Face Transformers",
+  "description": "Run and customize Transformer models in Python with PyTorch, Accelerate and SentencePiece.",
+  "icon": "huggingface",
+  "kind": "gpu",
+  "versions": [
+    {
+      "tag": "5.27.1-py312-cuda13.2-r1",
+      "cuda": "13.2",
+      "min_driver_branch": 595,
+      "compute_capabilities": [
+        "8.0",
+        "8.6",
+        "8.9",
+        "9.0",
+        "10.0",
+        "10.3",
+        "12.0"
+      ]
+    }
+  ]
+}
