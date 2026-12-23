@@ -4,22 +4,23 @@
 
 <h1 align="center">NoctNode Hugging Face Transformers</h1>
 
-<p align="center">Use Python to load, modify and run neural networks on a GPU. The first example builds a tiny BERT model without a download.</p>
+<p align="center">Load, customize, and run neural networks on NVIDIA GPUs. The first check runs a tiny BERT model offline with no weight downloads.</p>
 
 | Environment | Details |
 | --- | --- |
-| Version | `5.27.1-py312-cuda13.2-r1` |
+| Version | `5.27.1-py312-cuda13.2-r2` |
 | Platform | Ubuntu 24.04 · x86-64 · GPU |
-| GPU runtime | CUDA 13.2 · NVIDIA R595+ |
-| Libraries | Transformers 5.27.1 · Accelerate 1.12.0 |
-| Runtime | PyTorch 2.15.0 · Python 3.12 |
-| Tokenizer | SentencePiece 0.2.1 |
+| CUDA Toolkit | Full CUDA Toolkit 13.2.1 (`nvcc` in `/usr/local/cuda/bin`) · NVIDIA R595+ |
+| Model stack | Transformers 5.27.1 · Accelerate 1.12.0 · SentencePiece 0.2.1 |
+| Runtime | PyTorch 2.15.0 · torchvision 0.29.2 · Python 3.12 |
 
-Choose a **GPU** plan. Under **Preinstalled environment**, select **Hugging Face Transformers** and check the version above. Open the web terminal or connect over SSH when the instance is running.
+Includes the **full CUDA Toolkit and `nvcc`**, GCC/G++, and standard shell tools. Pretrained weights and datasets are not bundled. Downloaded weights reuse `~/.cache/huggingface` on `/home/work` by default.
 
-## Run an offline forward pass
+Choose a **GPU** plan. Under **Preinstalled environment**, select **Hugging Face Transformers** and check the version shown above. Once the instance is running, open the web terminal or connect over SSH.
 
-This example uses randomly initialized weights. It checks shapes and GPU execution. For meaningful predictions, load a trained model.
+## Offline GPU inference check
+
+This example uses random weights to confirm tensor shapes and GPU execution without network access.
 
 ```bash
 cd /home/work
@@ -38,14 +39,14 @@ print(result.device, tuple(result.shape))
 PY
 ```
 
-Expect `cuda:0 (1, 4, 32)`. There is one input, four tokens and 32 features per token.
+Expect `cuda:0 (1, 4, 32)`.
 
-## Generate text with a pretrained model
+## Generate text with a pretrained model (optional)
 
-This optional example downloads public weights from Hugging Face the first time you run it. Set the cache before starting Python.
+The optional snippet downloads public weights on the first run into `~/.cache/huggingface` on the data disk. Pass `HF_HOME=/home/work/custom-hf` inline only if you want a custom directory.
 
 ```bash
-export HF_HOME=/home/work/huggingface
+cd /home/work
 python - <<'PY'
 from transformers import pipeline
 
@@ -59,8 +60,10 @@ PY
 
 ## Troubleshooting
 
-**CUDA unavailable?** Check that you chose a GPU instance. Run `python -c 'import torch; print(torch.cuda.device_count())'` to see how many devices PyTorch can access.
+**CUDA unavailable?** Confirm you chose a GPU plan and run `python -c 'import torch; print(torch.cuda.device_count())'`.
 
-**Out of memory?** Shorten the input, reduce the batch size or try a smaller model. Keep `HF_HOME` the same across sessions to reuse downloads.
+**Installing extra packages?** System Python keeps `externally-managed-environment` protection. Create a project virtual environment that reuses preinstalled libraries: `python -m venv --system-site-packages .venv && source .venv/bin/activate`, then install with `python -m pip install`.
 
-> Keep your files in `/home/work` and back them up outside the instance before destroying it. Closing a terminal does not stop billing for a running instance.
+**Out of GPU memory?** Shorten input sequences, reduce batch size, or pick a smaller model. Cached weights remain under `~/.cache/huggingface` across reconnects while the instance exists.
+
+> Save your work in `/home/work` and back it up outside the instance before destroying it. Closing the terminal leaves the instance running and billable.
