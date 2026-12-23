@@ -8,7 +8,7 @@
 
 | Environment | Details |
 | --- | --- |
-| Version | `5.27.1-py312-cuda13.2-r2` |
+| Version | `5.27.1-py312-cuda13.2-r3` |
 | Platform | Ubuntu 24.04 · x86-64 · GPU |
 | CUDA Toolkit | Full CUDA Toolkit 13.2.1 (`nvcc` in `/usr/local/cuda/bin`) · NVIDIA R595+ |
 | Model stack | Transformers 5.27.1 · Accelerate 1.12.0 · SentencePiece 0.2.1 |
